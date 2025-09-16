@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amizade e Aniversário 🎉</title>
+  <style>
+    :root {
+      --bg1: #FFF5F8;
+      --bg2: #FFF0FB;
+      --accent1: #FF9BB3;
+      --accent2: #B79CFF;
+      --soft: #FDF6FB;
+      --text: #3b2b2b;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 24px rgba(98,66,110,0.08);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box;}
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 600px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .highlight {
+      font-size: 1.2em;
+      color: var(--accent1);
+      font-weight: bold;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .unit {
+      background: var(--soft);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(66,33,66,0.06);
+    }
+
+    .unit .num {
+      font-size: 1.2em;
+      font-weight: 700;
+    }
+
+    .unit .label {
+      font-size: 0.9em;
+      margin-top: 4px;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 480px) {
+      .timer-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎂 Feliz Aniversário Amiga 🎂</h1>
+    <span class="highlight">Que nossa amizade seja infinita e cheia de momentos especiais!</span>
+
+    <!-- Timer para o aniversário -->
+    <div>
+      <h2>⏳ Falta para seu aniversário:</h2>
+      <div class="timer-grid" id="birthday">
+        <div class="unit"><div class="num" id="bYears">0</div><div class="label">Anos</div></div>
+        <div class="unit"><div class="num" id="bMonths">0</div><div class="label">Meses</div></div>
+        <div class="unit"><div class="num" id="bWeeks">0</div><div class="label">Semanas</div></div>
+        <div class="unit"><div class="num" id="bDays">0</div><div class="label">Dias</div></div>
+        <div class="unit"><div class="num" id="bHours">0</div><div class="label">Horas</div></div>
+        <div class="unit"><div class="num" id="bMinutes">0</div><div class="label">Minutos</div></div>
+        <div class="unit"><div class="num" id="bSeconds">0</div><div class="label">Segundos</div></div>
+      </div>
+    </div>
+
+    <!-- Timer da amizade -->
+    <div style="margin-top:20px;">
+      <h2>💖 Nossa amizade infinita desde 09/02/2022:</h2>
+      <div class="timer-grid" id="friendship">
+        <div class="unit"><div class="num" id="fYears">0</div><div class="label">Anos</div></div>
+        <div class="unit"><div class="num" id="fMonths">0</div><div class="label">Meses</div></div>
+        <div class="unit"><div class="num" id="fWeeks">0</div><div class="label">Semanas</div></div>
+        <div class="unit"><div class="num" id="fDays">0</div><div class="label">Dias</div></div>
+        <div class="unit"><div class="num" id="fHours">0</div><div class="label">Horas</div></div>
+        <div class="unit"><div class="num" id="fMinutes">0</div><div class="label">Minutos</div></div>
+        <div class="unit"><div class="num" id="fSeconds">0</div><div class="label">Segundos</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function diffDetailed(from, to){
+      let totalMonths = (to.getFullYear()-from.getFullYear())*12 + (to.getMonth()-from.getMonth());
+      if(to.getDate() < from.getDate()) totalMonths -= 1;
+      const years = Math.floor(totalMonths/12);
+      const months = totalMonths % 12;
+
+      const interim = new Date(from.getTime());
+      interim.setFullYear(interim.getFullYear() + years);
+      interim.setMonth(interim.getMonth() + months);
+
+      let remainderMs = to - interim;
+      if(remainderMs < 0){ remainderMs = 0; }
+
+      const totalDays = Math.floor((to - from) / (1000*60*60*24));
+
+      const days = Math.floor(remainderMs / (1000*60*60*24));
+      remainderMs -= days * (1000*60*60*24);
+
+      const weeks = Math.floor(days/7);
+      const daysRem = days % 7;
+
+      const hours = Math.floor(remainderMs / (1000*60*60));
+      remainderMs -= hours * (1000*60*60);
+
+      const minutes = Math.floor(remainderMs / (1000*60));
+      remainderMs -= minutes * (1000*60);
+
+      const seconds = Math.floor(remainderMs / 1000);
+
+      return {years, months, weeks, days: daysRem, hours, minutes, seconds, totalDays};
+    }
+
+    function updateTimers(){
+      const now = new Date();
+
+      // ---- Timer do aniversário ----
+      const birthMonth = 8; // setembro (0=jan)
+      const birthDay = 24;
+
+      let nextBirthday = new Date(now.getFullYear(), birthMonth, birthDay);
+      if(nextBirthday < now){
+        nextBirthday.setFullYear(nextBirthday.getFullYear() + 1);
+      }
+
+      const diffBday = diffDetailed(now, nextBirthday);
+
+      if(now.getDate() === birthDay && now.getMonth() === birthMonth){
+        // Dia do aniversário
+        document.getElementById("birthday").innerHTML = `<div class="highlight" style="grid-column:1/-1;">Hoje é seu dia especial, parabéns amiga! 🎂🎉💖</div>`;
+      } else {
+        document.getElementById("bYears").textContent = diffBday.years;
+        document.getElementById("bMonths").textContent = diffBday.months;
+        document.getElementById("bWeeks").textContent = diffBday.weeks;
+        document.getElementById("bDays").textContent = diffBday.days;
+        document.getElementById("bHours").textContent = diffBday.hours;
+        document.getElementById("bMinutes").textContent = diffBday.minutes;
+        document.getElementById("bSeconds").textContent = diffBday.seconds;
+      }
+
+      // ---- Timer da amizade ----
+      const friendshipStart = new Date(2022, 1, 9);
+      const diffFriend = diffDetailed(friendshipStart, now);
+      document.getElementById("fYears").textContent = diffFriend.years;
+      document.getElementById("fMonths").textContent = diffFriend.months;
+      document.getElementById("fWeeks").textContent = diffFriend.weeks;
+      document.getElementById("fDays").textContent = diffFriend.days;
+      document.getElementById("fHours").textContent = diffFriend.hours;
+      document.getElementById("fMinutes").textContent = diffFriend.minutes;
+      document.getElementById("fSeconds").textContent = diffFriend.seconds;
+    }
+
+    setInterval(updateTimers, 1000);
+    updateTimers();
+  </script>
+</body>
+</html>
